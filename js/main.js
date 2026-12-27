@@ -1,5 +1,5 @@
 /* Zirui Song — shared behaviour: nav highlight, theme toggle, scroll reveals,
-   stat count-up, terminal playback, and live ChemLab-Assets repo numbers.
+   stat count-up, terminal playback, and live ChemLab repo numbers.
    The blog pages load this too (theme toggle); the blog itself is js/blog.js. */
 (function () {
   var doc = document.documentElement;
@@ -112,14 +112,14 @@
     if (terminal) terminal.classList.add('run');
   }
 
-  /* ── live numbers for ChemLab-Assets (the values in the HTML stay as fallback) ──
+  /* ── live numbers for ChemLab (the values in the HTML stay as fallback) ──
      The GitHub API allows 60 unauthenticated requests per hour per IP, which a
      shared campus or office network can use up; shields.io (cached server side,
      no per-visitor limit) then supplies the star count. Each browser asks at
      most once a day; the answer is kept in localStorage in between. */
-  var REPO_API = 'https://api.github.com/repos/mbzuai-nlp/ChemLab-Assets';
-  var STARS_FALLBACK = 'https://img.shields.io/github/stars/mbzuai-nlp/ChemLab-Assets.json';
-  var CACHE_KEY = 'chemlab-repo-v2';
+  var REPO_API = 'https://api.github.com/repos/mbzuai-nlp/ChemLab';
+  var STARS_FALLBACK = 'https://img.shields.io/github/stars/mbzuai-nlp/ChemLab.json';
+  var CACHE_KEY = 'chemlab-repo-v3';
   var CACHE_MS = 24 * 60 * 60 * 1000;
   function applyRepo(data) {
     if (!data) return;

@@ -208,12 +208,12 @@ h1 {
 .now-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 28px 0 0; padding: 13px 20px; background: var(--glass); border: 1px solid var(--line); border-radius: 14px; font-family: var(--font-mono); font-size: 12.5px; color: var(--ink-2); }
 .now-strip .sep { color: var(--ink-3); }
 
-/* ───────── ChemLab-Assets ───────── */
+/* ───────── ChemLab ───────── */
 .lab-card { background: var(--surface); border: 1px solid var(--line); border-radius: 28px; box-shadow: var(--shadow-md); overflow: hidden; }
 .lab-strip {
   --strip-h: 132px;
   height: var(--strip-h);
-  background: #ecedee url("https://mbzuai-nlp.github.io/ChemLab-Assets/media/banner.jpg") 0 0 / auto 100% repeat-x;
+  background: #ecedee url("https://mbzuai-nlp.github.io/ChemLab/media/banner.jpg") 0 0 / auto 100% repeat-x;
   border-bottom: 1px solid var(--line);
   animation: strip 70s linear infinite;
 }
@@ -300,10 +300,10 @@ h1 {
 .step-blue { background: var(--tint-blue); color: var(--blue); }
 .step-teal { background: var(--tint-teal); color: var(--accent-strong); }
 .step-amber { background: var(--tint-amber); color: var(--amber); }
-.cofounder { display: flex; align-items: center; justify-content: space-between; gap: 32px; margin-top: 18px; padding: 34px 36px; border-radius: var(--radius); color: #e9fbf4; background: radial-gradient(120% 140% at 100% 0%, #2c57b8 0%, transparent 55%), linear-gradient(135deg, #064a3d, #0b6b57 60%, #0e7f68); box-shadow: var(--shadow-md); }
-.cofounder-label { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: #a6ecd4; }
-.cofounder h3 { margin: 8px 0 10px; font-size: 30px; color: #fff; }
-.cofounder p { max-width: 620px; margin: 0; font-size: 14.5px; color: #d3efe5; }
+.collab { display: flex; align-items: center; justify-content: space-between; gap: 32px; margin-top: 18px; padding: 34px 36px; border-radius: var(--radius); color: #e9fbf4; background: radial-gradient(120% 140% at 100% 0%, #2c57b8 0%, transparent 55%), linear-gradient(135deg, #064a3d, #0b6b57 60%, #0e7f68); box-shadow: var(--shadow-md); }
+.collab-label { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: #a6ecd4; }
+.collab h3 { margin: 8px 0 10px; font-size: 30px; color: #fff; }
+.collab p { max-width: 620px; margin: 0; font-size: 14.5px; color: #d3efe5; }
 
 /* ───────── Publications ───────── */
 .pubs { display: grid; gap: 14px; }
@@ -432,8 +432,8 @@ h1 {
   .loop-steps li { padding: 7px 12px; font-size: 12.5px; }
   .loop-steps li + li { margin-left: 24px; }
   .loop-steps li + li::before { left: -19px; }
-  .cofounder { flex-direction: column; align-items: flex-start; gap: 20px; padding: 28px 24px; }
-  .cofounder h3 { font-size: 26px; }
+  .collab { flex-direction: column; align-items: flex-start; gap: 20px; padding: 28px 24px; }
+  .collab h3 { font-size: 26px; }
   .pub { grid-template-columns: 1fr; gap: 14px; padding: 16px; }
   .pub img { width: 100%; height: 150px; }
   .panel { padding: 22px 20px; }

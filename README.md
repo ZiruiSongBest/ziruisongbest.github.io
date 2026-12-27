@@ -1,9 +1,9 @@
 # ziruisongbest.github.io — Zirui Song's homepage
 
-A personal homepage connecting Zirui's research background with his entrepreneurial
-focus on autonomous chemistry labs and chemical reaction simulation. The page
-opens with a short bio, then features the ChemLab-Assets open-source project and
-the two building directions, followed by selected research, recent updates,
+A personal homepage connecting Zirui's research background with his work on
+ChemLab, autonomous chemistry labs and chemical reaction simulation. The page
+opens with a short bio, then features the ChemLab open-source project and
+the two research directions, followed by selected research, recent updates,
 background, and contact. Longer research and career
 archives for updates and career details use native HTML disclosure elements. All
 selected publications are displayed directly. Plain static HTML/CSS with no
@@ -15,9 +15,9 @@ lives under `blog/`.
 `index.html` contains the page content and `css/style.css` defines the responsive
 layout, including the light and dark themes (CSS variables at the top of the
 file). `js/main.js` handles the navigation highlight, theme toggle, scroll
-reveals, and the live star count and last-push date for ChemLab-Assets, read
+reveals, and the live star count and last-push date for ChemLab, read
 from the public GitHub API with static fallbacks in the HTML. The instrument
-strip in the ChemLab card is loaded from the ChemLab-Assets project site.
+strip in the ChemLab card is loaded from the ChemLab project site.
 `files/` and `images/` hold PDFs, figures, logos, and photos. `.nojekyll` lets
 GitHub Pages serve the repository as static files.
 
