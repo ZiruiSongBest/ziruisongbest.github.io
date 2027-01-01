@@ -1,12 +1,11 @@
 # ziruisongbest.github.io — Zirui Song's homepage
 
-A personal homepage connecting Zirui's research background with his work on
-ChemLab, autonomous chemistry labs and chemical reaction simulation. The page
-opens with a short bio, then features the ChemLab open-source project and
-the two research directions, followed by selected research, recent updates,
-background, and contact. Longer research and career
-archives for updates and career details use native HTML disclosure elements. All
-selected publications are displayed directly. Plain static HTML/CSS with no
+A personal homepage about Zirui's project work: ChemLab, autonomous chemistry
+labs and chemical reaction simulation. The page opens with a short bio, then
+features the ChemLab open-source project, how it was made fast, what models
+learn in it, and the two research directions, followed by project updates,
+background, and contact. It lists no publications. Career details use native
+HTML disclosure elements. Plain static HTML/CSS with no
 framework; the only generated files are the blog index and feed. A Markdown blog
 lives under `blog/`.
 
