@@ -17,6 +17,8 @@ file). `js/main.js` handles the navigation highlight, theme toggle, scroll
 reveals, and the live star count and last-push date for ChemLab, read
 from the public GitHub API with static fallbacks in the HTML. The instrument
 strip in the ChemLab card is loaded from the ChemLab project site.
+The architecture drawing is inline SVG in two layouts (wide, and narrow for
+small screens: edit both); its pictures come from the ChemLab front page.
 `files/` and `images/` hold PDFs, figures, logos, and photos. `.nojekyll` lets
 GitHub Pages serve the repository as static files.
 

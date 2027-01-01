@@ -25,7 +25,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=Kalam&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/blog.css">
 <link rel="alternate" type="application/rss+xml" title="Zirui Song · Blog" href="blog/feed.xml">
@@ -234,8 +234,107 @@
       </article>
     </div>
 
-    <figure class="panel arch reveal">
-      <img src="https://mbzuai-nlp.github.io/ChemLab/media/figs/infra_architecture.svg" alt="ChemLab architecture: the language agent through the shell and the robot model through the simulated rooms act on one lab state; checkers score it, and the learners update both models" loading="lazy">
+    <!-- Drawings: ChemLab front page, docs/media/front/art (CC BY-NC 4.0). Two layouts of one figure: wide, and narrow for phones. -->
+    <figure class="arch reveal">
+      <div class="arch-sheet" role="img" aria-label="ChemLab architecture. A language agent sends commands through a shell, and a robot model sends code to rooms with simulated robots. Both act on one lab state. Checkers read that state and score each try, and learners turn the scores into new weights for both models.">
+      <svg class="arch-wide" viewBox="0 0 1080 872" aria-hidden="true">
+        <path class="ar-box" d="M67.1 39.7Q195 37.0 322.6 40.5Q327 41 326.4 45Q325.8 86 326.5 128Q326 133 321 131.9Q195 134.2 68 132.2Q63 132 63.3 127Q64.4 86 64.0 44Q64 40 70 39"/>
+        <text class="ar-h" x="84" y="78">Language agent</text>
+        <text class="ar-t" x="84" y="106">any model behind a chat API</text>
+        <path class="ar-box" d="M758.9 40.2Q885 40.4 1012.5 39.6Q1017 41 1015.6 45Q1015.3 86 1016.8 128Q1016 133 1011 131.8Q885 133.8 758 131.8Q753 132 754.7 127Q753.3 86 754.2 44Q754 40 760 39"/>
+        <text class="ar-h" x="774" y="78">Robot model</text>
+        <text class="ar-t" x="774" y="106">sees the cameras, writes code</text>
+        <text class="ar-title" x="540" y="80" text-anchor="middle">One lab, two ways in</text>
+        <text class="ar-t" x="540" y="110" text-anchor="middle">Both models act on the same lab state.</text>
+        <path class="ar-line" d="M168 140Q164 176 168 222M171.6 213.8L168 222L163.0 214.5"/>
+        <text class="ar-n" x="156" y="186" text-anchor="end">command</text>
+        <path class="ar-line" d="M222 222Q226 180 222 140M218.5 148.3L222 140L227.1 147.4"/>
+        <text class="ar-n" x="236" y="186">printout</text>
+        <rect class="ar-term" x="64" y="232" width="262" height="114" rx="9"/><circle cx="78" cy="245" r="3.4" fill="#ff5f57"/><circle cx="90" cy="245" r="3.4" fill="#febc2e"/><circle cx="102" cy="245" r="3.4" fill="#28c840"/><text class="ar-code ar-p" x="77" y="271">$ chemlab run ohaus_px224e weigh</text><text class="ar-code " x="77" y="291">net 32.1727 g</text><text class="ar-code ar-p" x="77" y="311">$ chemlab wait 1h</text><text class="ar-code " x="77" y="331">t = 394.2 s → 3994.2 s</text>
+        <text class="ar-h" x="64" y="376">Shell</text>
+        <text class="ar-t" x="64" y="402">one command line, 203 instruments</text>
+        <image href="https://mbzuai-nlp.github.io/ChemLab/media/front/art/lab1.webp" x="378" y="172" width="324" height="289"/>
+        <text class="ar-h" x="540" y="482" text-anchor="middle">Lab state</text>
+        <text class="ar-t" x="540" y="508" text-anchor="middle">every amount, instrument and clock, kept once</text>
+        <path class="ar-line" d="M338 272Q362 266 388 272M381.3 266.0L388 272L379.3 274.4"/>
+        <path class="ar-line" d="M388 300Q362 306 338 300M344.6 306.1L338 300L346.7 297.7"/>
+        <image href="https://mbzuai-nlp.github.io/ChemLab/media/front/art/hands.webp" x="748" y="228" width="276" height="158"/>
+        <text class="ar-h" x="764" y="412">Robot rooms</text>
+        <text class="ar-t" x="764" y="438">whole labs with a robot in each,</text>
+        <text class="ar-t" x="764" y="458">60 at once on four GPUs</text>
+        <path class="ar-line" d="M856 140Q852 176 856 222M859.6 213.8L856 222L851.0 214.5"/>
+        <text class="ar-n" x="844" y="186" text-anchor="end">code</text>
+        <path class="ar-line" d="M910 222Q914 180 910 140M906.5 148.3L910 140L915.1 147.4"/>
+        <text class="ar-n" x="924" y="186">pictures</text>
+        <path class="ar-line" d="M692 272Q718 266 746 272M739.2 266.1L746 272L737.4 274.6"/>
+        <text class="ar-n" x="719" y="256" text-anchor="middle">hand step</text>
+        <path class="ar-line" d="M746 304Q718 310 692 304M698.7 310.0L692 304L700.7 301.6"/>
+        <text class="ar-n" x="719" y="330" text-anchor="middle">result</text>
+        <path class="ar-line" d="M540 524Q537 548 540 574M543.4 565.7L540 574L534.8 566.6"/>
+        <path class="ar-box ar-red" d="M334.3 584.5Q540 586.1 746.8 584.3Q751 585 749.9 589Q747.2 630 749.9 672Q750 677 745 676.4Q540 676.2 334 676.2Q329 676 329.2 671Q331.0 630 329.1 588Q330 584 336 583"/>
+        <text class="ar-h" x="352" y="622">Checkers</text>
+        <text class="ar-t" x="352" y="650">read the lab, not what the model says</text>
+        <image href="https://mbzuai-nlp.github.io/ChemLab/media/front/art/pencil.webp" x="606" y="574" width="160" height="64"/>
+        <path class="ar-line ar-redl" d="M540 684Q543 706 540 732M545.2 724.6L540 732L536.6 723.7"/>
+        <text class="ar-n ar-redt" x="556" y="714">scored tries</text>
+        <path class="ar-box" d="M193.3 742.1Q540 743.7 887.4 741.0Q891 743 889.4 747Q887.1 794 889.1 842Q890 847 885 845.8Q540 846.2 194 845.1Q189 846 190.6 841Q188.2 794 189.4 746Q190 742 196 741"/>
+        <image href="https://mbzuai-nlp.github.io/ChemLab/media/front/art/hill.webp" x="202" y="738" width="126" height="106"/>
+        <text class="ar-h" x="344" y="782">Learners</text>
+        <text class="ar-t" x="344" y="808">language agent: GRPO on veRL and SGLang</text>
+        <text class="ar-t" x="344" y="829">robot model: our own trainer, runs while the labs keep working</text>
+        <path class="ar-line ar-w" d="M180 796C60 800 22 770 24 690C28 520 20 320 24 170C25 110 30 88 54 86M45.8 82.4L54 86L46.5 91.0"/>
+        <path class="ar-line ar-w" d="M900 796C1020 800 1058 770 1056 690C1052 520 1060 320 1056 170C1055 110 1050 88 1026 86M1033.5 91.0L1026 86L1034.2 82.4"/>
+        <text class="ar-n ar-wt" x="42" y="596">new weights</text>
+        <text class="ar-n ar-wt" x="1038" y="596" text-anchor="end">new weights</text>
+      </svg>
+      <svg class="arch-narrow" viewBox="0 0 360 944" aria-hidden="true">
+        <text class="ar-title" x="180" y="34" text-anchor="middle">One lab, two ways in</text>
+        <text class="ar-t" x="180" y="56" text-anchor="middle">Both models act on the same lab state.</text>
+        <path class="ar-box" d="M30.8 76.6Q100 77.3 171.9 76.3Q175 77 174.0 81Q173.6 114 174.3 148Q174 153 169 153.0Q100 153.2 30 152.7Q25 152 26.8 147Q27.1 114 26.4 80Q26 76 32 75"/>
+        <text class="ar-h" x="37" y="103">Language agent</text>
+        <text class="ar-t" x="37" y="122">any model behind</text><text class="ar-t" x="37" y="138">a chat API</text>
+        <path class="ar-box" d="M190.3 76.5Q260 76.2 330.4 76.5Q335 77 334.9 81Q332.6 114 333.9 148Q334 153 329 152.2Q260 151.2 190 151.7Q185 152 186.7 147Q183.7 114 185.3 80Q186 76 192 75"/>
+        <text class="ar-h" x="197" y="103">Robot model</text>
+        <text class="ar-t" x="197" y="122">sees the cameras,</text><text class="ar-t" x="197" y="138">writes code</text>
+        <path class="ar-line" d="M88 158Q86 176 88 200M90.8 193.6L88 200L84.1 194.2"/>
+        <text class="ar-n" x="82" y="184" text-anchor="end">command</text>
+        <path class="ar-line" d="M108 200Q110 178 108 158M105.3 164.4L108 158L112.0 163.8"/>
+        <text class="ar-n" x="115" y="184">printout</text>
+        <path class="ar-line" d="M248 158Q246 176 248 200M250.8 193.6L248 200L244.1 194.2"/>
+        <text class="ar-n" x="242" y="184" text-anchor="end">code</text>
+        <path class="ar-line" d="M268 200Q270 178 268 158M265.3 164.4L268 158L272.0 163.8"/>
+        <text class="ar-n" x="275" y="184">pictures</text>
+        <rect class="ar-term" x="26" y="210" width="148" height="82" rx="9"/><circle cx="40" cy="223" r="3.4" fill="#ff5f57"/><circle cx="52" cy="223" r="3.4" fill="#febc2e"/><circle cx="64" cy="223" r="3.4" fill="#28c840"/><text class="ar-code ar-p" x="39" y="245">$ chemlab run</text><text class="ar-code ar-p" x="39" y="261">  ohaus_px224e weigh</text><text class="ar-code " x="39" y="277">net 32.1727 g</text>
+        <image href="https://mbzuai-nlp.github.io/ChemLab/media/front/art/hands.webp" x="184" y="208" width="150" height="86"/>
+        <text class="ar-h" x="30" y="320">Shell</text>
+        <text class="ar-t" x="30" y="339">one command line,</text><text class="ar-t" x="30" y="355">203 instruments</text>
+        <text class="ar-h" x="190" y="320">Robot rooms</text>
+        <text class="ar-t" x="190" y="339">a robot in each lab,</text><text class="ar-t" x="190" y="355">60 on four GPUs</text>
+        <path class="ar-line" d="M88 366Q90 384 100 400M99.6 393.0L100 400L93.9 396.6"/>
+        <path class="ar-line" d="M118 400Q110 384 108 366M105.3 372.5L108 366L112.0 371.7"/>
+        <path class="ar-line" d="M248 366Q246 384 238 400M243.7 396.0L238 400L237.7 393.0"/>
+        <path class="ar-line" d="M256 400Q264 384 268 366M263.4 371.3L268 366L269.9 372.7"/>
+        <text class="ar-n" x="276" y="390">hand step</text>
+        <image href="https://mbzuai-nlp.github.io/ChemLab/media/front/art/lab1.webp" x="62" y="396" width="236" height="210"/>
+        <text class="ar-h" x="180" y="632" text-anchor="middle">Lab state</text>
+        <text class="ar-t" x="180" y="651" text-anchor="middle">every amount, instrument</text><text class="ar-t" x="180" y="667" text-anchor="middle">and clock, kept once</text>
+        <path class="ar-line" d="M180 677Q178 690 180 704M182.5 697.4L180 704L175.8 698.4"/>
+        <path class="ar-box ar-red" d="M49.4 712.6Q180 712.6 311.6 711.7Q315 713 314.4 717Q313.0 744 313.9 772Q314 777 309 776.1Q180 776.3 50 776.0Q45 776 45.1 771Q43.5 744 45.8 716Q46 712 52 711"/>
+        <text class="ar-h" x="60" y="739">Checkers</text>
+        <text class="ar-t" x="60" y="760">read the lab, not what the model says</text>
+        <image href="https://mbzuai-nlp.github.io/ChemLab/media/front/art/pencil.webp" x="208" y="706" width="104" height="42"/>
+        <path class="ar-line ar-redl" d="M180 782Q182 796 180 812M184.1 806.3L180 812L177.4 805.5"/>
+        <text class="ar-n ar-redt" x="190" y="801">scored tries</text>
+        <path class="ar-box" d="M50.9 819.8Q180 817.9 310.1 819.9Q315 821 314.2 825Q314.8 876 314.1 928Q314 933 309 931.3Q180 934.2 50 931.3Q45 932 46.9 927Q47.5 876 45.5 824Q46 820 52 819"/>
+        <text class="ar-h" x="60" y="848">Learners</text>
+        <text class="ar-t" x="60" y="884">language agent: GRPO on veRL, SGLang</text><text class="ar-t" x="60" y="900">robot model: our own trainer, runs</text><text class="ar-t" x="60" y="916">while the labs keep working</text>
+        <image href="https://mbzuai-nlp.github.io/ChemLab/media/front/art/hill.webp" x="222" y="812" width="76" height="64"/>
+        <path class="ar-line ar-w" d="M40 874C14 872 9 850 10 800C12 600 8 300 10 160C10 124 12 115 20 114M13.5 111.4L20 114L14.3 118.1"/>
+        <path class="ar-line ar-w" d="M320 874C346 872 351 850 350 800C348 600 352 300 350 160C350 124 348 115 340 114M345.7 118.1L340 114L346.5 111.4"/>
+        <text class="ar-n ar-wt" x="18" y="692">new weights</text>
+        <text class="ar-n ar-wt" x="342" y="692" text-anchor="end">new weights</text>
+      </svg>
+      </div>
       <figcaption>Sixty labs, each with its own robot, run side by side on four GPUs and produce 21 seconds of lab work every second. They keep running while the robot model learns; new weights are typically in use within about a minute.</figcaption>
     </figure>
     <p class="fine-note">Measured on Intel Xeon 8558 and NVIDIA H200. The 15× compares different conditions: one lab scene on two CPU cores before, whole labs on one core each after. The 6.1× is the same scene on the same cores. <a href="https://github.com/mbzuai-nlp/ChemLab/blob/main/docs/results.md#infrastructure" target="_blank" rel="noopener">How each number was measured <span aria-hidden="true">↗</span></a></p>
