@@ -315,8 +315,26 @@ h1 {
 .speedup-from { margin: 4px 0 10px; font-family: var(--font-mono); font-size: 12.5px; color: var(--ink-3); }
 .speedup p:last-child { margin: 0; font-size: 14.5px; }
 .arch { margin: 18px 0 0; }
-.arch img { display: block; width: 100%; height: auto; padding: 12px; background: #fff; border-radius: 12px; }
-.arch figcaption { margin-top: 16px; font-size: 14px; color: var(--ink-2); }
+/* the sheet is graph paper in both themes, like the ChemLab front page */
+.arch-sheet { padding: 26px 24px; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); background: #f8f6f1 center top / 26px 26px; background-image: linear-gradient(rgba(95, 170, 190, .15) 1px, transparent 1px), linear-gradient(90deg, rgba(95, 170, 190, .15) 1px, transparent 1px); }
+[data-theme="dark"] .arch-sheet { filter: brightness(.9); }
+.arch-sheet svg { display: block; width: 100%; height: auto; }
+.arch-sheet .arch-narrow { display: none; }
+.arch-sheet text { font-family: var(--font-body); font-size: 15px; fill: #4b5474; }
+.arch-sheet .ar-title { font-family: Kalam, cursive; font-size: 33px; fill: #1a2348; }
+.arch-sheet .ar-h { font-family: Kalam, cursive; font-size: 26px; fill: #1a2348; }
+.arch-sheet .ar-n { font-family: Kalam, cursive; font-size: 17px; fill: #4b5474; }
+.arch-sheet .ar-code { font-family: var(--font-mono); font-size: 12px; fill: #c5d1e6; white-space: pre; }
+.arch-sheet .ar-p { fill: #fff; }
+.arch-sheet .ar-redt { fill: #c8231f; }
+.arch-sheet .ar-wt { fill: #2c5aa0; }
+.ar-term { fill: #1a2348; }
+.ar-box { fill: #fffdf8; stroke: #1a2348; stroke-width: 2; stroke-linejoin: round; }
+.ar-red, .ar-redl { stroke: #c8231f; }
+.ar-line { fill: none; stroke: #1a2348; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ar-line.ar-redl { stroke: #c8231f; }
+.ar-line.ar-w { stroke: #2c5aa0; stroke-width: 2.6; }
+.arch figcaption { margin: 16px 4px 0; font-size: 14px; color: var(--ink-2); }
 .results { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .result img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; margin-bottom: 20px; border-radius: 12px; border: 1px solid var(--line-soft); }
 .result-num { margin: 8px 0 10px; font-family: var(--font-display); font-size: 30px; line-height: 1.2; color: var(--ink-3); font-variant-numeric: tabular-nums; }
@@ -400,6 +418,16 @@ h1 {
   .lab-body { grid-template-columns: 1fr; gap: 30px; }
   .releases { grid-template-columns: repeat(3, 1fr); row-gap: 26px; }
   .loop { grid-template-columns: 1fr; gap: 16px; }
+}
+@media (max-width: 860px) {
+  .arch-sheet { padding: 14px 6px; }
+  .arch-sheet .arch-wide { display: none; }
+  .arch-sheet .arch-narrow { display: block; max-width: 480px; margin: 0 auto; }
+  .arch-sheet text { font-size: 12px; }
+  .arch-sheet .ar-title { font-size: 25px; }
+  .arch-sheet .ar-h { font-size: 19px; }
+  .arch-sheet .ar-n { font-size: 13px; }
+  .arch-sheet .ar-code { font-size: 10px; }
 }
 @media (max-width: 720px) {
   :root { --head-h: 58px; }
